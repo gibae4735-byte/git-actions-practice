@@ -1,7 +1,23 @@
-name: YAML error
-on: push
+name: Create Issue on Push
+
+on:
+  push:
+
+permissions:
+  issues: write
+
 jobs:
-  run:
+  create-issue:
     runs-on: ubuntu-latest
+
     steps:
-      - run: echo "YAML Syntax Error"
+      - name: Create GitHub Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh issue create \
+            --repo "$REPO" \
+            --title "Push 이벤트 자동 생성 Issue" \
+            --body "GitHub Actions에서 자동 생성한 Issue입니다. Commit: $SHA"
